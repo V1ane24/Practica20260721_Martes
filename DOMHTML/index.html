@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", function (){
+            const btnMostrar = document.querySelector("#btnMostrar");
+            const btnMostrar2 = document.querySelector("#btnMostrar2");
+            btnMostrar.addEventListener("click", () => {
+            const txtValor = document.querySelector("#txtValor");
+            const divExtra = document.querySelector("#divExtra");
+            const nuevoElement = document.createElement(txtValor.value);
+            nuevoElement.innerHTML = txtValor.value;
+            divExtra.appendChild(nuevoElement);
+        });
+        
+        function mostrar(msg) {
+            alert("Hola soy el boton " + msg);
+        }
+
+        btnMostrar2.addEventListener("click", () => {
+            const btns = document.querySelectorAll("#divExtra input");
+            console.log(btns);
+            for (let i = 0; i < btns.length; i++) {
+                console.log(btns[i].value);
+            }
+        });
+        });
+    </script>
+</head>
+<body>
+    <label>Crear tu elemento</label>
+    <input type="text" id="txtValor" /> <br>
+    <button type="button" id="btnMostrar">Mostrar</button>
+    <button type="button" id="btnMostrar2">Mostrar2</button>
+    <div id="divExtra"></div>
+</body>
+</html>
